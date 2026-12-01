@@ -160,5 +160,60 @@ namespace PersonLibrary
                 Console.WriteLine("Возраст должен быть целым числом!");
             }
         }
+
+        /// <summary>
+        /// Генератор случайных чисел
+        /// </summary>
+        private static readonly Random _random = new Random();
+
+        /// <summary>
+        /// Список мужских имен
+        /// </summary>
+        private static readonly string[] _maleNames =
+        {
+            "Иван", "Сергей", "Дмитрий", "Алексей", "Пётр",
+            "Николай", "Андрей", "Михаил", "Олег", "Борис"
+        };
+
+        /// <summary>
+        /// Список женских имен
+        /// </summary>
+        private static readonly string[] _femaleNames =
+        {
+            "Анна", "Мария", "Елена", "Ольга", "Ирина",
+            "Наталья", "Татьяна", "Светлана", "Юлия", "Ксения"
+        };
+
+        /// <summary>
+        /// Список фамилий
+        /// </summary>
+        private static readonly string[] _surnames =
+        {
+            "Иванов", "Петров", "Сидоров", "Смирнов", "Кузнецов",
+            "Волков", "Орлов", "Соколов", "Морозов", "Фёдоров"
+        };
+
+        /// <summary>
+        /// Создание человека со случайными данными
+        /// </summary>
+        /// <returns>Случайный человек</returns>
+        public static Person GetRandomPerson()
+        {
+            Gender gender = (Gender)_random.Next(2);
+
+            string[] names = gender == Gender.Male
+                ? _maleNames
+                : _femaleNames;
+
+            string name = names[_random.Next(names.Length)];
+
+            string surname = gender == Gender.Male
+                ? _surnames[_random.Next(_surnames.Length)]
+                : _surnames[_random.Next(_surnames.Length)] + "а";
+
+            int age = _random.Next(1, 124);
+
+            return new Person(name, surname, age, gender);
+        }
     }
 }
