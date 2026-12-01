@@ -25,11 +25,10 @@ namespace Lab1
                 Console.WriteLine();
                 Console.WriteLine("1 - ввести человека с клавиатуры");
                 Console.WriteLine("2 - создать случайного человека");
-                Console.WriteLine("3 - разобрать имя и фамилию из строки");
-                Console.WriteLine("4 - проверить работу валидации");
-                Console.WriteLine("5 - вывести всех людей");
+                Console.WriteLine("3 - вывести всех людей");
                 Console.WriteLine("0 - выход");
                 Console.Write("Выберите пункт: ");
+
 
                 string choice = Console.ReadLine().Trim();
 
@@ -44,14 +43,6 @@ namespace Lab1
                     AddRandom();
                 }
                 else if (choice == "3")
-                {
-                    ParseFullName();
-                }
-                else if (choice == "4")
-                {
-                    DemoValidation();
-                }
-                else if (choice == "5")
                 {
                     PrintAll();
                 }
