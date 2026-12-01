@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="lab0/lab0.csproj" Id="e13c8fc6-7acc-4711-a01f-5270b08ff3c0" />
   <Project Path="lab1/lab1.csproj" Id="9f9b056b-975e-4403-bae5-85a8ae7cc88e" />
+  <Project Path="PersonLibrary/PersonLibrary.csproj" Id="9f220b64-1674-40f5-9a7c-35aee31e9544" />
 </Solution>
