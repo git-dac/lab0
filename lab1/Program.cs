@@ -1,84 +1,217 @@
 ﻿using System;
-using PersonLibrary;
+using System.Collections.Generic;
 
-namespace lab1
+namespace Lab1
 {
     /// <summary>
-    /// Демонстрация работы классов Person и PersonList
+    /// Точка входа в программу
     /// </summary>
     public static class Program
     {
         /// <summary>
-        /// Точка входа программы
+        /// Список созданных людей
         /// </summary>
-        public static void Main()
+        private static readonly List<PersonLibrary.Person> _people =
+            new List<PersonLibrary.Person>();
+
+        /// <summary>
+        /// Главная точка входа
+        /// </summary>
+        /// <param name="args">Аргументы командной строки</param>
+        public static void Main(string[] args)
         {
-            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            while (true)
+            {
+                Console.WriteLine();
+                Console.WriteLine("1 - ввести человека с клавиатуры");
+                Console.WriteLine("2 - создать случайного человека");
+                Console.WriteLine("3 - разобрать имя и фамилию из строки");
+                Console.WriteLine("4 - проверить работу валидации");
+                Console.WriteLine("5 - вывести всех людей");
+                Console.WriteLine("0 - выход");
+                Console.Write("Выберите пункт: ");
 
-            // 3a. Создание двух списков, в каждом по три человека
-            PersonList firstList = new PersonList();
-            PersonList secondList = new PersonList();
+                string choice = Console.ReadLine().Trim();
 
-            firstList.Add(new Person("Иван", "Иванов", 25, Gender.Male));
-            firstList.Add(new Person("Мария", "Петрова", 30, Gender.Female));
-            firstList.Add(new Person("Сергей", "Сидоров", 41, Gender.Male));
+                Console.WriteLine();
 
-            secondList.Add(new Person("Анна", "Смирнова", 18, Gender.Female));
-            secondList.Add(new Person("Дмитрий", "Кузнецов", 35, Gender.Male));
-            secondList.Add(new Person("Елена", "Волкова", 52, Gender.Female));
-
-            // 3b. Вывод содержимого каждого списка с подписями
-            Console.WriteLine("Первый список:");
-            Console.WriteLine(firstList.GetInfo());
-            WaitAnyKey();
-
-            Console.WriteLine("Второй список:");
-            Console.WriteLine(secondList.GetInfo());
-            WaitAnyKey();
-
-            // 3c. Добавление нового человека в первый список
-            firstList.Add(new Person("Пётр", "Орлов", 22, Gender.Male));
-            Console.WriteLine("Первый список после добавления нового человека:");
-            Console.WriteLine(firstList.GetInfo());
-            WaitAnyKey();
-
-            // 3d. Копирование второго человека из первого списка в конец второго
-            Person copiedPerson = firstList.Get(1);
-            secondList.Add(copiedPerson);
-            Console.WriteLine("Второй человек первого списка добавлен в конец второго списка.");
-            Console.WriteLine("Индексы одного и того же человека:");
-            Console.WriteLine($"- в первом списке: {firstList.IndexOf(copiedPerson)}");
-            Console.WriteLine($"- во втором списке: {secondList.IndexOf(copiedPerson)}");
-            Console.WriteLine();
-            Console.WriteLine("Второй список после добавления:");
-            Console.WriteLine(secondList.GetInfo());
-            WaitAnyKey();
-
-            // 3e. Удаление второго человека из первого списка
-            firstList.RemoveAt(1);
-            Console.WriteLine("Второй человек удален из первого списка.");
-            Console.WriteLine("Но он остался во втором списке (это один и тот же объект):");
-            Console.WriteLine($"- индекс во втором списке: {secondList.IndexOf(copiedPerson)}");
-            Console.WriteLine();
-            Console.WriteLine("Первый список после удаления:");
-            Console.WriteLine(firstList.GetInfo());
-            WaitAnyKey();
-
-            // 3f. Очистка второго списка
-            secondList.Clear();
-            Console.WriteLine("Второй список очищен.");
-            Console.WriteLine($"Количество людей во втором списке: {secondList.Count}");
-            WaitAnyKey();
+                if (choice == "1")
+                {
+                    AddFromConsole();
+                }
+                else if (choice == "2")
+                {
+                    AddRandom();
+                }
+                else if (choice == "3")
+                {
+                    ParseFullName();
+                }
+                else if (choice == "4")
+                {
+                    DemoValidation();
+                }
+                else if (choice == "5")
+                {
+                    PrintAll();
+                }
+                else if (choice == "0")
+                {
+                    break;
+                }
+                else
+                {
+                    Console.WriteLine("Нет такого пункта.");
+                }
+            }
         }
 
         /// <summary>
-        /// Ожидание нажатия любой клавиши перед следующим шагом
+        /// Ввод человека с клавиатуры и добавление в список
         /// </summary>
-        private static void WaitAnyKey()
+        private static void AddFromConsole()
         {
-            Console.WriteLine("Нажмите любую клавишу, чтобы продолжить...");
-            Console.ReadKey(true);
-            Console.Clear();
+            PersonLibrary.Person person =
+                PersonLibrary.Person.ReadFromConsole();
+
+            _people.Add(person);
+            person.PrintInfo();
+        }
+
+        /// <summary>
+        /// Создание случайного человека и добавление в список
+        /// </summary>
+        private static void AddRandom()
+        {
+            PersonLibrary.Person person =
+                PersonLibrary.Person.GetRandomPerson();
+
+            _people.Add(person);
+            person.PrintInfo();
+        }
+
+        /// <summary>
+        /// Демо пункта 3: разбор полного имени и фамилии из строки
+        /// </summary>
+        private static void ParseFullName()
+        {
+            Console.Write(
+                "Введите имя и фамилию через пробел: ");
+            string fullName = Console.ReadLine();
+
+            int separatorIndex = fullName.IndexOf(' ');
+
+            if (separatorIndex < 0)
+            {
+                Console.WriteLine(
+                    "Нужно ввести имя и фамилию через пробел.");
+                return;
+            }
+
+            string name =
+                fullName.Substring(0, separatorIndex);
+            string surname =
+                fullName.Substring(separatorIndex + 1);
+
+            try
+            {
+                PersonLibrary.Person person =
+                    new PersonLibrary.Person(name, surname,
+                        PersonLibrary.PersonValidator.MinAge,
+                        PersonLibrary.Gender.Male);
+
+                _people.Add(person);
+                person.PrintInfo();
+            }
+            catch (ArgumentException exception)
+            {
+                Console.WriteLine(exception.Message);
+            }
+        }
+
+        /// <summary>
+        /// Демо работы валидации: корректные и некорректные данные
+        /// </summary>
+        private static void DemoValidation()
+        {
+            Console.WriteLine("1) Корректные данные:");
+            TryCreatePerson("иван-огнеслав", "петров-водкин", 25,
+                PersonLibrary.Gender.Male);
+
+            Console.WriteLine();
+            Console.WriteLine("2) Цифры в имени:");
+            TryCreatePerson("Иван123", "Петров", 25,
+                PersonLibrary.Gender.Male);
+
+            Console.WriteLine();
+            Console.WriteLine("3) Смешение алфавитов:");
+            TryCreatePerson("Иван", "Smith", 25,
+                PersonLibrary.Gender.Male);
+
+            Console.WriteLine();
+            Console.WriteLine("4) Пустая строка:");
+            TryCreatePerson("   ", "Петров", 25,
+                PersonLibrary.Gender.Male);
+
+            Console.WriteLine();
+            Console.WriteLine("5) Отрицательный возраст:");
+            TryCreatePerson("Иван", "Петров", -5,
+                PersonLibrary.Gender.Male);
+
+            Console.WriteLine();
+            Console.WriteLine("6) Возраст больше максимального:");
+            TryCreatePerson("Иван", "Петров", 150,
+                PersonLibrary.Gender.Male);
+        }
+
+        /// <summary>
+        /// Попытка создать человека с выводом результата или ошибки
+        /// </summary>
+        /// <param name="name">Имя</param>
+        /// <param name="surname">Фамилия</param>
+        /// <param name="age">Возраст</param>
+        /// <param name="gender">Пол</param>
+        private static void TryCreatePerson(
+            string name,
+            string surname,
+            int age,
+            PersonLibrary.Gender gender)
+        {
+            try
+            {
+                PersonLibrary.Person person =
+                    new PersonLibrary.Person(
+                        name, surname, age, gender);
+
+                person.PrintInfo();
+            }
+            catch (ArgumentOutOfRangeException exception)
+            {
+                Console.WriteLine(exception.Message
+                    .Split('\n')[0]);
+            }
+            catch (ArgumentException exception)
+            {
+                Console.WriteLine(exception.Message);
+            }
+        }
+
+        /// <summary>
+        /// Вывод всех созданных людей
+        /// </summary>
+        private static void PrintAll()
+        {
+            if (_people.Count == 0)
+            {
+                Console.WriteLine("Список пуст.");
+                return;
+            }
+
+            for (int i = 0; i < _people.Count; i++)
+            {
+                Console.WriteLine($"Человек №{i + 1}:");
+                _people[i].PrintInfo();
+            }
         }
     }
 }

@@ -114,6 +114,14 @@ namespace PersonLibrary
         }
 
         /// <summary>
+        /// Вывод информации о человеке на экран
+        /// </summary>
+        public void PrintInfo()
+        {
+            Console.WriteLine(GetInfo());
+        }
+
+        /// <summary>
         /// Чтение человека с клавиатуры с повторным вводом при ошибке
         /// </summary>
         /// <returns>Созданный человек</returns>
