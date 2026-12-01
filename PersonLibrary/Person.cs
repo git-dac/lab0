@@ -60,7 +60,7 @@ namespace PersonLibrary
             }
             set
             {
-                _name = value;
+                _name = PersonValidator.Verificate(value, "Имя");
             }
         }
 
@@ -75,7 +75,7 @@ namespace PersonLibrary
             }
             set
             {
-                _surname = value;
+                _surname = PersonValidator.Verificate(value, "Фамилия");
             }
         }
 
@@ -90,7 +90,9 @@ namespace PersonLibrary
             }
             set
             {
+                PersonValidator.EnsureAge(value);
                 _age = value;
+
             }
         }
 
