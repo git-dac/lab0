@@ -1,4 +1,6 @@
-﻿namespace PersonLibrary
+﻿using System;
+
+namespace PersonLibrary
 {
     /// <summary>
     /// Класс хранения и обработки данных о человеке
@@ -109,5 +111,54 @@
                    $"- пол: {Gender}\n";
         }
 
+        /// <summary>
+        /// Чтение человека с клавиатуры
+        /// </summary>
+        /// <returns>Созданный человек</returns>
+        public static Person ReadFromConsole()
+        {
+            Console.Write("Введите имя: ");
+            string name = Console.ReadLine();
+
+            Console.Write("Введите фамилию: ");
+            string surname = Console.ReadLine();
+
+            int age = ReadAge();
+
+            Console.Write("Введите пол (м/ж): ");
+            Gender gender = Console.ReadLine().ToLower() == "м"
+                ? Gender.Male
+                : Gender.Female;
+
+            return new Person(name, surname, age, gender);
+        }
+
+        /// <summary>
+        /// Вывод информации о человеке на экран
+        /// </summary>
+        public void PrintInfo()
+        {
+            Console.WriteLine(GetInfo());
+        }
+
+        /// <summary>
+        /// Чтение возраста с клавиатуры с проверкой ввода числа
+        /// </summary>
+        /// <returns>Введенный возраст</returns>
+        private static int ReadAge()
+        {
+            while (true)
+            {
+                Console.Write("Введите возраст: ");
+                string input = Console.ReadLine();
+
+                if (int.TryParse(input, out int age))
+                {
+                    return age;
+                }
+
+                Console.WriteLine("Возраст должен быть целым числом!");
+            }
+        }
     }
 }
