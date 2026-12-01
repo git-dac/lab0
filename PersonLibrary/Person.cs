@@ -114,54 +114,107 @@ namespace PersonLibrary
         }
 
         /// <summary>
-        /// Чтение человека с клавиатуры
+        /// Чтение человека с клавиатуры с повторным вводом при ошибке
         /// </summary>
         /// <returns>Созданный человек</returns>
         public static Person ReadFromConsole()
         {
-            Console.Write("Введите имя: ");
-            string name = Console.ReadLine();
-
-            Console.Write("Введите фамилию: ");
-            string surname = Console.ReadLine();
-
+            string name = ReadNameOrSurname("имя");
+            string surname = ReadNameOrSurname("фамилию");
             int age = ReadAge();
 
-            Console.Write("Введите пол (м/ж): ");
-            Gender gender = Console.ReadLine().ToLower() == "м"
-                ? Gender.Male
-                : Gender.Female;
+            Gender gender;
+            while (true)
+            {
+                Console.Write("Введите пол (м/ж): ");
+                string input = Console.ReadLine().Trim().ToLower();
+
+                if (input == "м")
+                {
+                    gender = Gender.Male;
+                    break;
+                }
+
+                if (input == "ж")
+                {
+                    gender = Gender.Female;
+                    break;
+                }
+
+                Console.WriteLine("Введите «м» или «ж».");
+            }
 
             return new Person(name, surname, age, gender);
         }
 
         /// <summary>
-        /// Вывод информации о человеке на экран
+        /// Чтение имени или фамилии с клавиатуры с повторным
+        /// вводом при некорректных данных
         /// </summary>
-        public void PrintInfo()
+        /// <param name="fieldName">Что читаем (имя/фамилия)</param>
+        /// <returns>Корректное имя или фамилия</returns>
+        private static string ReadNameOrSurname(string fieldName)
         {
-            Console.WriteLine(GetInfo());
+            while (true)
+            {
+                try
+                {
+                    Console.Write($"Введите {fieldName}: ");
+
+                    return fieldName == "имя"
+                        ? PersonValidator.Verificate(
+                            Console.ReadLine(), "Имя")
+                        : PersonValidator.Verificate(
+                            Console.ReadLine(), "Фамилия");
+                }
+                catch (ArgumentException exception)
+                {
+                    Console.WriteLine(exception.Message);
+                }
+            }
         }
 
         /// <summary>
-        /// Чтение возраста с клавиатуры с проверкой ввода числа
+        /// Чтение возраста с клавиатуры без возможности ввода символов
         /// </summary>
         /// <returns>Введенный возраст</returns>
         private static int ReadAge()
         {
+            string input = string.Empty;
+
+            Console.Write($"Введите возраст " +
+                $"({PersonValidator.MinAge}-{PersonValidator.MaxAge}): ");
+
             while (true)
             {
-                Console.Write("Введите возраст: ");
-                string input = Console.ReadLine();
+                ConsoleKeyInfo key = Console.ReadKey(true);
 
-                if (int.TryParse(input, out int age))
+                if (key.Key == ConsoleKey.Enter && input.Length > 0)
                 {
-                    return age;
+                    break;
                 }
 
-                Console.WriteLine("Возраст должен быть целым числом!");
+                if (key.Key == ConsoleKey.Backspace && input.Length > 0)
+                {
+                    input = input.Substring(0, input.Length - 1);
+                    Console.Write("\b \b");
+                }
+                else if (char.IsDigit(key.KeyChar) && input.Length < 3)
+                {
+                    input += key.KeyChar;
+                    Console.Write(key.KeyChar);
+                }
             }
+
+            Console.WriteLine();
+
+            int age = int.Parse(input);
+
+            PersonValidator.EnsureAge(age);
+
+            return age;
         }
+
 
         /// <summary>
         /// Генератор случайных чисел
