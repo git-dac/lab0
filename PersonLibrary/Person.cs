@@ -96,5 +96,18 @@
         /// Пол человека
         /// </summary>
         public Gender Gender { get; set; }
+        
+        /// <summary>
+        /// Формирование текстовой информации о человеке
+        /// </summary>
+        /// <returns>Строка с информацией о человеке</returns>
+        public string GetInfo()
+        {
+            return $"- имя: {Name}\n" +
+                   $"- фамилия: {Surname}\n" +
+                   $"- возраст: {Age}\n" +
+                   $"- пол: {Gender}\n";
+        }
+
     }
 }
