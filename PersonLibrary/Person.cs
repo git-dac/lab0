@@ -274,7 +274,7 @@ namespace PersonLibrary
                 ? _surnames[_random.Next(_surnames.Length)]
                 : _surnames[_random.Next(_surnames.Length)] + "а";
 
-            int age = _random.Next(1, 124);
+            int age = _random.Next(1, 110);
 
             return new Person(name, surname, age, gender);
         }
