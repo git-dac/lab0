@@ -12,6 +12,7 @@ namespace PersonLibrary
         /// Начальная ёмкость хранилища
         /// </summary>
         private const int DefaultCapacity = 4;
+        private const int DefaultExpanse = 2;
         /// <summary>
         /// Хранилище списка людей
         /// </summary>
@@ -57,7 +58,7 @@ namespace PersonLibrary
             if (_count == _persons.Length)
             {
                 //TODO: to const
-                Person[] enlarged = new Person[_persons.Length * 2];
+                Person[] enlarged = new Person[_persons.Length * DefaultExpanse];
                 Array.Copy(_persons, enlarged, _persons.Length);
                 _persons = enlarged;
             }
