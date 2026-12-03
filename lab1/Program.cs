@@ -34,6 +34,7 @@ namespace Lab1
 
                 Console.WriteLine();
 
+                //TODO: switch-case
                 if (choice == "1")
                 {
                     AddFromConsole();

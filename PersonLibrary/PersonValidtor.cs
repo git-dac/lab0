@@ -62,6 +62,7 @@ namespace PersonLibrary
         {
             if (age < MinAge || age > MaxAge)
             {
+                //TODO: bug
                 throw new ArgumentOutOfRangeException(nameof(age),
                     $"Возраст должен быть в диапазоне " +
                     $"от {MinAge} до {MaxAge}");

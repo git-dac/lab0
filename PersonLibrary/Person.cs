@@ -27,6 +27,7 @@ namespace PersonLibrary
         /// </summary>
         private Gender _gender;
 
+        //TODO: remove
         /// <summary>
         /// Создает человека с данными по умолчанию
         /// </summary>
@@ -92,7 +93,6 @@ namespace PersonLibrary
             {
                 PersonValidator.EnsureAge(value);
                 _age = value;
-
             }
         }
 
@@ -118,9 +118,11 @@ namespace PersonLibrary
         /// </summary>
         public void PrintInfo()
         {
+            //TODO: remove
             Console.WriteLine(GetInfo());
         }
 
+        //TODO: refactor
         /// <summary>
         /// Чтение человека с клавиатуры с повторным вводом при ошибке
         /// </summary>
@@ -155,6 +157,7 @@ namespace PersonLibrary
             return new Person(name, surname, age, gender);
         }
 
+        //TODO: refactor
         /// <summary>
         /// Чтение имени или фамилии с клавиатуры с повторным
         /// вводом при некорректных данных
@@ -229,6 +232,7 @@ namespace PersonLibrary
         /// </summary>
         private static readonly Random _random = new Random();
 
+        //TODO: refactor
         /// <summary>
         /// Список мужских имен
         /// </summary>
@@ -238,6 +242,7 @@ namespace PersonLibrary
             "Николай", "Андрей", "Михаил", "Олег", "Борис"
         };
 
+        //TODO: refactor
         /// <summary>
         /// Список женских имен
         /// </summary>
@@ -247,6 +252,8 @@ namespace PersonLibrary
             "Наталья", "Татьяна", "Светлана", "Юлия", "Ксения"
         };
 
+
+        //TODO: refactor
         /// <summary>
         /// Список фамилий
         /// </summary>

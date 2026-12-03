@@ -9,6 +9,7 @@ namespace PersonLibrary
     /// </summary>
     public class PersonList
     {
+        //TODO: refactor
         /// <summary>
         /// Хранилище списка людей
         /// </summary>
