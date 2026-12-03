@@ -36,29 +36,30 @@ namespace Lab1
                 Console.WriteLine();
 
                 //TODO: switch-case
-                if (choice == "1")
+                switch (choice)
                 {
-                    AddFromConsole();
-                }
-                else if (choice == "2")
-                {
-                    AddRandom();
-                }
-                else if (choice == "3")
-                {
-                    PrintAll();
-                }
-                else if (choice == "4")
-                {
-                    DemoLists();
-                }
-                else if (choice == "0")
-                {
-                    break;
-                }
-                else
-                {
-                    Console.WriteLine("Нет такого пункта.");
+                    case "1":
+                        AddFromConsole();
+                        break;
+
+                    case "2":
+                        AddRandom();
+                        break;
+
+                    case "3":
+                        PrintAll();
+                        break;
+
+                    case "4":
+                        DemoLists();
+                        break;
+
+                    case "0":
+                        break;
+
+                    default:
+                        Console.WriteLine("Нет такого пункта.");
+                        break;
                 }
             }
         }
