@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PersonLibrary;
+using System;
 using System.Collections.Generic;
 
 namespace Lab1
@@ -67,11 +68,11 @@ namespace Lab1
         /// </summary>
         private static void AddFromConsole()
         {
-            PersonLibrary.Person person =
-                PersonLibrary.Person.ReadFromConsole();
+
+            PersonLibrary.Person person = ReadPerson();
 
             _people.Add(person);
-            person.PrintInfo();
+            Console.WriteLine(person.GetInfo());
         }
 
         /// <summary>
@@ -83,7 +84,7 @@ namespace Lab1
                 PersonLibrary.Person.GetRandomPerson();
 
             _people.Add(person);
-            person.PrintInfo();
+            Console.WriteLine(person.GetInfo());
         }
 
         /// <summary>
@@ -100,7 +101,7 @@ namespace Lab1
             for (int i = 0; i < _people.Count; i++)
             {
                 Console.WriteLine($"Человек №{i + 1}:");
-                _people[i].PrintInfo();
+                Console.WriteLine(_people[i].GetInfo());
             }
         }
 
@@ -204,12 +205,120 @@ namespace Lab1
             for (int i = 0; i < people.Count; i++)
             {
                 Console.WriteLine($"Человек №{i + 1}:");
-                people[i].PrintInfo();
+                Console.WriteLine(people[i].GetInfo());
             }
 
             if (people.Count == 0)
             {
                 Console.WriteLine("Список пуст.");
+            }
+        }
+        /// <summary>
+        /// Чтение имени или фамилии с повторным вводом при ошибке
+        /// </summary>
+        /// <param name="fieldName">Что читаем (имя/фамилия)</param>
+        /// <returns>Корректное имя или фамилия</returns>
+        private static string ReadNameOrSurname(string fieldName)
+        {
+            while (true)
+            {
+                try
+                {
+                    Console.Write($"Введите {fieldName}: ");
+
+                    return PersonLibrary.PersonValidator.Verificate(
+                        Console.ReadLine(), fieldName);
+                }
+                catch (ArgumentException exception)
+                {
+                    Console.WriteLine(exception.Message);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Чтение возраста с посимвольным вводом цифр
+        /// </summary>
+        /// <returns>Корректный возраст</returns>
+        private static int ReadAge()
+        {
+            while (true)
+            {
+                string input = string.Empty;
+
+                Console.Write($"Введите возраст " +
+                    $"({PersonLibrary.PersonValidator.MinAge}-" +
+                    $"{PersonLibrary.PersonValidator.MaxAge}): ");
+
+                while (true)
+                {
+                    ConsoleKeyInfo key = Console.ReadKey(true);
+
+                    if (key.Key == ConsoleKey.Enter && input.Length > 0)
+                    {
+                        break;
+                    }
+
+                    if (key.Key == ConsoleKey.Backspace && input.Length > 0)
+                    {
+                        input = input.Substring(0, input.Length - 1);
+                        Console.Write("\b \b");
+                    }
+                    else if (char.IsDigit(key.KeyChar) && input.Length < 3)
+                    {
+                        input += key.KeyChar;
+                        Console.Write(key.KeyChar);
+                    }
+                }
+
+                Console.WriteLine();
+
+                int age = int.Parse(input);
+
+                try
+                {
+                    PersonLibrary.PersonValidator.EnsureAge(age);
+
+                    return age;
+                }
+                catch (ArgumentOutOfRangeException exception)
+                {
+                    Console.WriteLine(exception.Message.Split('\n')[0]);
+                }
+            }
+        }
+        private static PersonLibrary.Person ReadPerson()
+        {
+            string name = ReadNameOrSurname("имя");
+            string surname = ReadNameOrSurname("фамилию");
+            int age = ReadAge();
+            PersonLibrary.Gender gender = ReadGender();
+
+            return new PersonLibrary.Person(name, surname, age, gender);
+        }
+
+        /// <summary>
+        /// Чтение пола с повторным вводом при ошибке
+        /// </summary>
+        /// <returns>Пол</returns>
+        private static PersonLibrary.Gender ReadGender()
+        {
+            while (true)
+            {
+                Console.Write("Введите пол (м/ж): ");
+                string input = Console.ReadLine().Trim().ToLower();
+
+                if (input == "м")
+                {
+                    return PersonLibrary.Gender.Male;
+                }
+
+                if (input == "ж")
+                {
+                    return PersonLibrary.Gender.Female;
+                }
+
+                Console.WriteLine("Введите «м» или «ж».");
             }
         }
     }
