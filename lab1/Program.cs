@@ -288,15 +288,35 @@ namespace Lab1
                 }
             }
         }
+        /// <summary>
+        /// Чтение человека с клавиатуры с повторным вводом при ошибке
+        /// </summary>
+        /// <returns>Созданный человек</returns>
         private static PersonLibrary.Person ReadPerson()
         {
             string name = ReadNameOrSurname("имя");
-            string surname = ReadNameOrSurname("фамилию");
+
+            string surname;
+            while (true)
+            {
+                surname = ReadNameOrSurname("фамилию");
+
+                if (PersonLibrary.PersonValidator.IsSameLanguage(name, surname))
+                {
+                    break;
+                }
+
+                Console.WriteLine(
+                    "Имя и фамилия должны быть на одном языке. " +
+                    "Введите фамилию заново.");
+            }
+
             int age = ReadAge();
             PersonLibrary.Gender gender = ReadGender();
 
             return new PersonLibrary.Person(name, surname, age, gender);
         }
+
 
         /// <summary>
         /// Чтение пола с повторным вводом при ошибке
