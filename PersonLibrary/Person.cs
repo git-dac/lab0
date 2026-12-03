@@ -105,15 +105,6 @@ namespace PersonLibrary
                    $"- пол: {Gender}\n";
         }
 
-        /// <summary>
-        /// Вывод информации о человеке на экран
-        /// </summary>
-        public void PrintInfo()
-        {
-            //TODO: remove
-            Console.WriteLine(GetInfo());
-        }
-
         //TODO: refactor
         /// <summary>
         /// Чтение человека с клавиатуры с повторным вводом при ошибке
