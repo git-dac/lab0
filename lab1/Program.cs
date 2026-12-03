@@ -39,29 +39,36 @@ namespace Lab1
                 {
                     //TODO: RSDN
                     case "1":
-                    {
-                        AddFromConsole();
-                        break;
-                    }
+                        {
+                            AddFromConsole();
+                            break;
+                        }
 
                     case "2":
-                        AddRandom();
-                        break;
+                        {
+                            AddRandom();
+                            break;
+                        }
 
                     case "3":
-                        PrintAll();
-                        break;
-
+                        {
+                            PrintAll();
+                            break;
+                        }
                     case "4":
+                    {
                         DemoLists();
                         break;
-
+                    }
                     case "0":
-                        break;
-
+                    {
+                        return;
+                    }
                     default:
+                    {
                         Console.WriteLine("Нет такого пункта.");
                         break;
+                    }
                 }
             }
         }
