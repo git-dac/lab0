@@ -24,6 +24,11 @@ namespace PersonLibrary
         private const string Russian = @"^[а-яА-ЯёЁ]+(?:-[а-яА-ЯёЁ]+)?$";
 
         /// <summary>
+        /// Проверка соответствия алфавиту - English
+        /// </summary>
+        private const string English =@"^[a-zA-Z]+(?:-[a-zA-Z]+)?$";
+
+        /// <summary>
         /// Проверка и приведение к правильному регистру имени
         /// или фамилии
         /// </summary>
@@ -40,16 +45,34 @@ namespace PersonLibrary
                     $"или состоять только из пробелов.");
             }
 
-            if (!Regex.IsMatch(value, Russian))
+            bool isRussian = Regex.IsMatch(value, Russian);
+            bool isEnglish = Regex.IsMatch(value, English);
+
+            if (!isRussian && !isEnglish)
             {
                 throw new ArgumentException(
-                    $"{fieldName} может содержать только русские буквы. " +
+                    $"{fieldName} должно состоять только из букв " +
+                    $"одного алфавита (русского или английского). " +
                     $"Двойное имя/фамилия допускается через дефис.");
             }
 
             var textInfo =
                 System.Globalization.CultureInfo.CurrentCulture.TextInfo;
             return textInfo.ToTitleCase(value.ToLowerInvariant());
+        }
+
+        /// <summary>
+        /// Проверка, что имя и фамилия написаны на одном языке
+        /// </summary>
+        /// <param name="name">Имя</param>
+        /// <param name="surname">Фамилия</param>
+        /// <returns>True, если языки совпадают</returns>
+        public static bool IsSameLanguage(string name, string surname)
+        {
+            bool nameIsEnglish = Regex.IsMatch(name, English);
+            bool surnameIsEnglish = Regex.IsMatch(surname, English);
+
+            return nameIsEnglish == surnameIsEnglish;
         }
 
         /// <summary>
@@ -62,7 +85,6 @@ namespace PersonLibrary
         {
             if (age < MinAge || age > MaxAge)
             {
-                //TODO: bug
                 throw new ArgumentOutOfRangeException(nameof(age),
                     $"Возраст должен быть в диапазоне " +
                     $"от {MinAge} до {MaxAge}");
