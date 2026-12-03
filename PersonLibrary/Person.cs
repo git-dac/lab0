@@ -92,7 +92,7 @@ namespace PersonLibrary
         /// Пол человека
         /// </summary>
         public Gender Gender { get; set; }
-        
+
         /// <summary>
         /// Формирование текстовой информации о человеке
         /// </summary>
@@ -119,7 +119,7 @@ namespace PersonLibrary
             /// <summary>
             /// Список мужских имен
             /// </summary>
-        private static readonly string[] _maleNames =
+        string[] _maleNames =
         {
             "Иван", "Сергей", "Дмитрий", "Алексей", "Пётр",
             "Николай", "Андрей", "Михаил", "Олег", "Борис"
@@ -128,7 +128,7 @@ namespace PersonLibrary
         /// <summary>
         /// Список женских имен
         /// </summary>
-        private static readonly string[] _femaleNames =
+        string[] _femaleNames =
         {
             "Анна", "Мария", "Елена", "Ольга", "Ирина",
             "Наталья", "Татьяна", "Светлана", "Юлия", "Ксения"
@@ -137,24 +137,24 @@ namespace PersonLibrary
         /// <summary>
         /// Список фамилий
         /// </summary>
-        private static readonly string[] _surnames =
+        string[] _surnames =
         {
             "Иванов", "Петров", "Сидоров", "Смирнов", "Кузнецов",
             "Волков", "Орлов", "Соколов", "Морозов", "Фёдоров"
         };
         Gender gender = (Gender)_random.Next(2);
 
-            string[] names = gender == Gender.Male
-                ? _maleNames
-                : _femaleNames;
+        string[] names = gender == Gender.Male
+            ? _maleNames
+            : _femaleNames;
 
-            string name = names[_random.Next(names.Length)];
+        string name = names[_random.Next(names.Length)];
 
-            string surname = gender == Gender.Male
-                ? _surnames[_random.Next(_surnames.Length)]
-                : _surnames[_random.Next(_surnames.Length)] + "а";
+        string surname = gender == Gender.Male
+            ? _surnames[_random.Next(_surnames.Length)]
+            : _surnames[_random.Next(_surnames.Length)] + "а";
 
-            int age = _random.Next(1, 110);
+        int age = _random.Next(1, 110);
 
             return new Person(name, surname, age, gender);
         }
