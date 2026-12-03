@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Text;
 
 namespace PersonLibrary
@@ -9,18 +8,23 @@ namespace PersonLibrary
     /// </summary>
     public class PersonList
     {
-        //TODO: refactor
         /// <summary>
         /// Хранилище списка людей
         /// </summary>
-        private readonly List<Person> _persons;
+        private Person[] _persons;
 
         /// <summary>
-        /// Создает пустой список людей
+        /// Количество занятых элементов массива
+        /// </summary>
+        private int _count;
+
+        /// <summary>
+        /// Создает пустой массив людей
         /// </summary>
         public PersonList()
         {
-            _persons = new List<Person>();
+            _persons = new Person[4];
+            _count = 0;
         }
 
         /// <summary>
@@ -30,7 +34,7 @@ namespace PersonLibrary
         {
             get
             {
-                return _persons.Count;
+                return _count;
             }
         }
 
@@ -46,8 +50,15 @@ namespace PersonLibrary
                     nameof(person),
                     "Нельзя добавить пустой объект в список");
             }
+            if (_count == _persons.Length)
+            {
+                Person[] enlarged = new Person[_persons.Length * 2];
+                Array.Copy(_persons, enlarged, _persons.Length);
+                _persons = enlarged;
+            }
 
-            _persons.Add(person);
+            _persons[_count] = person;
+            _count++;
         }
 
         /// <summary>
@@ -56,7 +67,12 @@ namespace PersonLibrary
         /// <param name="person">Удаляемый человек</param>
         public void Remove(Person person)
         {
-            _persons.Remove(person);
+            int index = IndexOf(person);
+
+            if (index != -1)
+            {
+                RemoveAt(index);
+            }
         }
 
         /// <summary>
@@ -66,7 +82,13 @@ namespace PersonLibrary
         public void RemoveAt(int index)
         {
             ValidateIndex(index);
-            _persons.RemoveAt(index);
+            for (int i = index; i < _count - 1; i++)
+            {
+                _persons[i] = _persons[i + 1];
+            }
+
+            _count--;
+            _persons[_count] = null;
         }
 
         /// <summary>
@@ -88,7 +110,15 @@ namespace PersonLibrary
         /// <returns>Индекс человека в списке или -1</returns>
         public int IndexOf(Person person)
         {
-            return _persons.IndexOf(person);
+            for (int i = 0; i < _count; i++)
+            {
+                if (_persons[i] == person)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
         }
 
         /// <summary>
@@ -96,7 +126,8 @@ namespace PersonLibrary
         /// </summary>
         public void Clear()
         {
-            _persons.Clear();
+            _persons = new Person[4];
+            _count = 0;
         }
 
         /// <summary>
@@ -107,7 +138,7 @@ namespace PersonLibrary
         {
             StringBuilder builder = new StringBuilder();
 
-            for (int i = 0; i < _persons.Count; i++)
+            for (int i = 0; i < _count; i++)
             {
                 builder.Append($"Человек №{i + 1}\n");
                 builder.Append(_persons[i].GetInfo());
@@ -123,7 +154,7 @@ namespace PersonLibrary
         /// <param name="index">Индекс</param>
         private void ValidateIndex(int index)
         {
-            if (index < 0 || index >= _persons.Count)
+            if (index < 0 || index >= _count)
             {
                 throw new ArgumentOutOfRangeException(
                     nameof(index),
