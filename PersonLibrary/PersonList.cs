@@ -12,10 +12,12 @@ namespace PersonLibrary
         /// Начальная ёмкость хранилища
         /// </summary>
         private const int DefaultCapacity = 4;
+
         /// <summary>
         /// Фактор роста хранилища
         /// </summary>
         private const int GrowthFactor = 2;
+
         /// <summary>
         /// Хранилище списка людей
         /// </summary>
@@ -60,7 +62,6 @@ namespace PersonLibrary
             }
             if (_count == _persons.Length)
             {
-                //TODO: to const
                 Person[] enlarged = new Person[_persons.Length * GrowthFactor];
                 Array.Copy(_persons, enlarged, _persons.Length);
                 _persons = enlarged;
