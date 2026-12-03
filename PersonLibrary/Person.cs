@@ -110,17 +110,21 @@ namespace PersonLibrary
         /// </summary>
         private static readonly Random _random = new Random();
 
-        //TODO: refactor
         /// <summary>
-        /// Список мужских имен
+        /// Создание человека со случайными данными
         /// </summary>
+        /// <returns>Случайный человек</returns>
+        public static Person GetRandomPerson()
+        {
+            /// <summary>
+            /// Список мужских имен
+            /// </summary>
         private static readonly string[] _maleNames =
         {
             "Иван", "Сергей", "Дмитрий", "Алексей", "Пётр",
             "Николай", "Андрей", "Михаил", "Олег", "Борис"
         };
 
-        //TODO: refactor
         /// <summary>
         /// Список женских имен
         /// </summary>
@@ -130,8 +134,6 @@ namespace PersonLibrary
             "Наталья", "Татьяна", "Светлана", "Юлия", "Ксения"
         };
 
-
-        //TODO: refactor
         /// <summary>
         /// Список фамилий
         /// </summary>
@@ -140,14 +142,7 @@ namespace PersonLibrary
             "Иванов", "Петров", "Сидоров", "Смирнов", "Кузнецов",
             "Волков", "Орлов", "Соколов", "Морозов", "Фёдоров"
         };
-
-        /// <summary>
-        /// Создание человека со случайными данными
-        /// </summary>
-        /// <returns>Случайный человек</returns>
-        public static Person GetRandomPerson()
-        {
-            Gender gender = (Gender)_random.Next(2);
+        Gender gender = (Gender)_random.Next(2);
 
             string[] names = gender == Gender.Male
                 ? _maleNames
