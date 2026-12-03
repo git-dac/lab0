@@ -27,14 +27,6 @@ namespace PersonLibrary
         /// </summary>
         private Gender _gender;
 
-        //TODO: remove
-        /// <summary>
-        /// Создает человека с данными по умолчанию
-        /// </summary>
-        public Person()
-        {
-        }
-
         /// <summary>
         /// Создает человека с заданными характеристиками
         /// </summary>
