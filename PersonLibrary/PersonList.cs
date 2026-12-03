@@ -23,6 +23,7 @@ namespace PersonLibrary
         /// </summary>
         public PersonList()
         {
+            //TODO: to const
             _persons = new Person[4];
             _count = 0;
         }
@@ -52,6 +53,7 @@ namespace PersonLibrary
             }
             if (_count == _persons.Length)
             {
+                //TODO: to const
                 Person[] enlarged = new Person[_persons.Length * 2];
                 Array.Copy(_persons, enlarged, _persons.Length);
                 _persons = enlarged;

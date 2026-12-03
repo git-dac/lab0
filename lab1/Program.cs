@@ -35,12 +35,14 @@ namespace Lab1
 
                 Console.WriteLine();
 
-                //TODO: switch-case
                 switch (choice)
                 {
+                    //TODO: RSDN
                     case "1":
+                    {
                         AddFromConsole();
                         break;
+                    }
 
                     case "2":
                         AddRandom();
