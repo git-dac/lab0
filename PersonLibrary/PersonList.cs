@@ -9,6 +9,10 @@ namespace PersonLibrary
     public class PersonList
     {
         /// <summary>
+        /// Начальная ёмкость хранилища
+        /// </summary>
+        private const int DefaultCapacity = 4;
+        /// <summary>
         /// Хранилище списка людей
         /// </summary>
         private Person[] _persons;
@@ -24,7 +28,7 @@ namespace PersonLibrary
         public PersonList()
         {
             //TODO: to const
-            _persons = new Person[4];
+            _persons = new Person[DefaultCapacity];
             _count = 0;
         }
 
@@ -128,7 +132,7 @@ namespace PersonLibrary
         /// </summary>
         public void Clear()
         {
-            _persons = new Person[4];
+            _persons = new Person[DefaultCapacity];
             _count = 0;
         }
 
