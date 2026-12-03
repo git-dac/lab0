@@ -27,7 +27,6 @@ namespace PersonLibrary
         /// </summary>
         public PersonList()
         {
-            //TODO: to const
             _persons = new Person[DefaultCapacity];
             _count = 0;
         }

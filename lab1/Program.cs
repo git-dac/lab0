@@ -37,24 +37,21 @@ namespace Lab1
 
                 switch (choice)
                 {
-                    //TODO: RSDN
                     case "1":
-                        {
-                            AddFromConsole();
-                            break;
-                        }
-
+                    {
+                        AddFromConsole();
+                        break;
+                    }
                     case "2":
-                        {
-                            AddRandom();
-                            break;
-                        }
-
+                    {
+                        AddRandom();
+                        break;
+                    }
                     case "3":
-                        {
-                            PrintAll();
-                            break;
-                        }
+                    {
+                        PrintAll();
+                        break;
+                    }
                     case "4":
                     {
                         DemoLists();
